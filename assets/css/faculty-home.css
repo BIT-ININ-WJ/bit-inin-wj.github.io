@@ -21,7 +21,7 @@
 
 .bio p {
   font-size: clamp(19px, 1.7vw, 24px);
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.65;
 }
 .bio h3 {
@@ -41,4 +41,26 @@
 
 .bio-heading {
   margin: 16px 0 6px;
+}
+
+/* Frame the original photograph around the head and shoulders. */
+.portrait {
+  position: relative;
+  align-self: start;
+  width: 100%;
+  aspect-ratio: 1 / 1.04;
+  overflow: hidden;
+}
+.portrait img {
+  position: absolute;
+  width: 120%;
+  height: auto;
+  max-width: none;
+  left: -10%;
+  top: -19%;
+}
+@media (max-width: 700px) {
+  .portrait {
+    width: min(48vw, 190px);
+  }
 }
