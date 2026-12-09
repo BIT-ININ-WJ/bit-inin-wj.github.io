@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>宋文杰 Wenjie Song · 北京理工大学自动化学院</title>
 <link rel="stylesheet" href="{{ 'assets/css/faculty-home.css' | relative_url }}"></head>
-<body id="top"><header><div class="wrap bar"><a class="brand" href="#top"><b>BIT</b><span>北京理工大学 · 自动化学院</span></a><nav aria-label="首页导航"><a href="#profile">个人简介</a><a href="#news">近期成果</a><a href="#papers">近期论文</a></nav></div></header>
+<body id="top"><header><div class="wrap bar"><a class="brand" href="#top"><b>BIT</b><span>北京理工大学 · 自动化学院</span></a><nav aria-label="首页导航"><a href="#profile">个人简介</a><a href="#news">近期成果</a><a href="#papers">论文</a></nav></div></header>
 <main class="wrap"><section id="profile" class="hero"><div class="portrait"><img src="{{ 'assets/img/prof_pic.png' | relative_url }}" alt="宋文杰教授肖像"></div>
 <div class="bio"><small>FACULTY PROFILE</small><h1>宋文杰 <i lang="en">Wenjie Song</i></h1><h3>教授 · 博士生导师</h3><p class="unit">北京理工大学自动化学院</p>
 <p>研究无人集群如何分配任务、在未知环境中导航，以及多台机器人如何协同运动。2013 年获北京理工大学自动化专业学士学位，2019 年获控制科学与工程博士学位，期间赴普林斯顿大学联合培养。</p>
@@ -10,9 +10,7 @@
 <a class="more" href="https://ac.bit.edu.cn/szdw/jsml/dhzdykzyjs1/7f7592439afd4af88117ad92d2351a75.htm">学院教师主页 ↗</a></div>
 <aside><small>RESEARCH FOCUS</small><h2>研究方向</h2><ol><li>无人集群任务分配与协同规划</li><li>未知空间认知导航与探索搜寻</li><li>多机器人系统设计与协同控制</li></ol></aside></section>
 <section id="news"><small>RESEARCH HIGHLIGHT</small><h2>近期成果</h2><article class="feature"><figure><img src="{{ 'assets/img/projects/icra-barn/physical_example.jpg' | relative_url }}" alt="实体赛道的连续画面，绿色轨迹标示机器人通过弯道的路径"></figure><div><small>2026 / ICRA</small><h3>IN²BOT 队获 BARN Challenge 冠军</h3><p>北京理工大学 IN²BOT 队在 ICRA 2026 BARN Challenge 获得冠军。本届仿真资格赛共有 17 支队伍参赛，最终排名由现场实体机器人比赛决出。</p></div></article></section>
-<section id="papers"><small>RECENT PUBLICATIONS</small><div class="heading"><h2>近期论文</h2><a href="{{ 'publications/' | relative_url }}">完整论文列表 →</a></div>
-<h3>2026</h3>
-{% bibliography --template home-paper --group_by none --query @*[inventoryyear=2026]* %}
-<h3>2025</h3>
-{% bibliography --template home-paper --group_by none --query @*[inventoryyear=2025]* %}
+<section id="papers">
+<h2>论文</h2>
+{% bibliography --template home-paper %}
 </section></main><footer><div class="wrap">宋文杰 · Wenjie Song <a href="#top">回到顶部 ↑</a></div></footer></body></html>

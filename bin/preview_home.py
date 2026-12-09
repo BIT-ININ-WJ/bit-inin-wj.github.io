@@ -22,9 +22,10 @@ def asset(path):
     return path
 
 def render_card(e):
-    html = card
+    html = card.replace('{% if entry.preview contains ".gif" %}', "{% if entry.gif %}")
+    e = {**e, "gif": e.get("preview", "").endswith(".gif")}
     html = re.sub(r"{% if entry\.(\w+) %}(.*?){% endif %}", lambda m: m[2] if e.get(m[1]) else "", html)
-    if e.get("preview"):
+    if e["gif"]:
         img = asset("assets/img/publication_preview/" + e["preview"])
         html = re.sub(r"\{\{ entry.preview .*? \}\}", escape(img), html)
     html = html.replace("{{ entry.journal | default: entry.booktitle }}", escape(e.get("journal") or e["booktitle"]))
@@ -39,10 +40,15 @@ def url(m):
     return "publications.html" if path == "publications/" else asset(path)
 
 home = re.sub(r"\{\{ '([^']+)' \| relative_url \}\}", url, home)
-home = re.sub(r"{% bibliography [^%]*inventoryyear=(\d{4})[^%]*%}", lambda m: cards(e for e in entries if e.get("inventoryyear") == m[1]), home)
+years = sorted({entry["year"] for entry in entries}, reverse=True)
+publication_list = "".join(
+    f"<h3>{year}</h3>" + cards(entry for entry in entries if entry["year"] == year)
+    for year in years
+)
+home = home.replace("{% bibliography --template home-paper %}", publication_list)
 (out / "index.html").write_text(home, encoding="utf-8")
 index = home.split('<main class="wrap">')[0].replace('href="#', 'href="index.html#').replace("<title>宋文杰", "<title>完整论文列表 · 宋文杰")
 index += '<main class="wrap"><p><a href="index.html#papers">← 返回首页</a></p><small>PUBLICATIONS</small><h1>完整论文列表</h1>'
-index += cards(sorted(entries, key=lambda e: e["year"], reverse=True)) + "</main></body></html>"
+index += publication_list + "</main></body></html>"
 (out / "publications.html").write_text(index, encoding="utf-8")
 print(f"Rendered homepage and {len(entries)} bibliography entries into {out}")
