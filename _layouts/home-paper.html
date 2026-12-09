@@ -2,4 +2,8 @@
 <div class="paper-preview">
 {% if entry.preview contains ".gif" %}<img src="{{ entry.preview | prepend: 'assets/img/publication_preview/' | relative_url }}" alt="{{ entry.title | escape }} 研究示意图" loading="lazy">{% endif %}
 </div>
-<div><small>{{ entry.year }} · {{ entry.journal | default: entry.booktitle }}</small><h3 lang="en">{{ entry.title }}</h3>{% if entry.author %}<p>{{ reference }}</p>{% endif %}<div class="resources">{% if entry.pdf %}<a href="{{ entry.pdf }}">论文 ↗</a>{% endif %} {% if entry.code %}<a href="{{ entry.code }}">代码 ↗</a>{% endif %} {% if entry.video %}<a href="{{ entry.video }}">视频 ↗</a>{% endif %}</div></div></article>
+<div><small>{{ entry.year }} · {{ entry.journal | default: entry.booktitle }}</small><h3 lang="en">{{ entry.title }}</h3>
+<p class="paper-authors" lang="en">
+  {% for author in entry.author_array %}{{ author.first | escape }} {{ author.last | remove: '*' | escape }}{% unless forloop.last %}, {% endunless %}{% endfor %}
+</p>
+<div class="resources">{% if entry.pdf %}<a href="{{ entry.pdf }}">论文 ↗</a>{% endif %} {% if entry.code %}<a href="{{ entry.code }}">代码 ↗</a>{% endif %} {% if entry.video %}<a href="{{ entry.video }}">视频 ↗</a>{% endif %}</div></div></article>

@@ -29,7 +29,12 @@ def render_card(e):
         img = asset("assets/img/publication_preview/" + e["preview"])
         html = re.sub(r"\{\{ entry.preview .*? \}\}", escape(img), html)
     html = html.replace("{{ entry.journal | default: entry.booktitle }}", escape(e.get("journal") or e["booktitle"]))
-    html = html.replace("{{ reference }}", escape(e.get("author", "").replace(" and ", " · ")))
+    names = []
+    for author in e["author"].split(" and "):
+        family, given = author.split(", ", 1)
+        names.append(f"{given} {family.rstrip('*')}")
+    html = re.sub(r"{% for author in entry.author_array %}.*?{% endfor %}",
+                  lambda _: escape(", ".join(names)), html)
     return re.sub(r"\{\{ entry\.(\w+)(?: \| escape)? \}\}", lambda m: escape(e[m[1]]), html)
 
 def cards(group):
