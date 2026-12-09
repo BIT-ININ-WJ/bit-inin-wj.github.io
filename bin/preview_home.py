@@ -1,6 +1,7 @@
 """Render an offline homepage and publication index from this site's templates and bibliography."""
 from pathlib import Path
 from html import escape
+from hashlib import sha256
 import re
 import shutil
 
@@ -45,6 +46,8 @@ def url(m):
     return "publications.html" if path == "publications/" else asset(path)
 
 home = re.sub(r"\{\{ '([^']+)' \| relative_url \}\}", url, home)
+css_version = sha256((out / "assets/css/faculty-home.css").read_bytes()).hexdigest()[:12]
+home = home.replace("{{ site.time | date: '%s' }}", css_version)
 years = sorted({entry["year"] for entry in entries}, reverse=True)
 publication_list = "".join(
     f"<h3>{year}</h3>" + cards(entry for entry in entries if entry["year"] == year)
