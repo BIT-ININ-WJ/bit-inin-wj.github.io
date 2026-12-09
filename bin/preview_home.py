@@ -23,11 +23,12 @@ def asset(path):
 
 def render_card(e):
     html = card
-    img = asset("assets/img/publication_preview/" + e["preview"])
-    html = re.sub(r"\{\{ entry.preview .*? \}\}", escape(img), html)
-    html = html.replace("{{ entry.journal | default: entry.booktitle }}", escape(e.get("journal") or e["booktitle"]))
-    html = html.replace("{{ reference }}", escape(e["author"].replace(" and ", " · ")))
     html = re.sub(r"{% if entry\.(\w+) %}(.*?){% endif %}", lambda m: m[2] if e.get(m[1]) else "", html)
+    if e.get("preview"):
+        img = asset("assets/img/publication_preview/" + e["preview"])
+        html = re.sub(r"\{\{ entry.preview .*? \}\}", escape(img), html)
+    html = html.replace("{{ entry.journal | default: entry.booktitle }}", escape(e.get("journal") or e["booktitle"]))
+    html = html.replace("{{ reference }}", escape(e.get("author", "").replace(" and ", " · ")))
     return re.sub(r"\{\{ entry\.(\w+)(?: \| escape)? \}\}", lambda m: escape(e[m[1]]), html)
 
 def cards(group):
@@ -38,7 +39,7 @@ def url(m):
     return "publications.html" if path == "publications/" else asset(path)
 
 home = re.sub(r"\{\{ '([^']+)' \| relative_url \}\}", url, home)
-home = re.sub(r"{% bibliography .*? %}", lambda _: cards([e for e in entries if e.get("selected") == "true"][:3]), home)
+home = re.sub(r"{% bibliography [^%]*inventoryyear=(\d{4})[^%]*%}", lambda m: cards(e for e in entries if e.get("inventoryyear") == m[1]), home)
 (out / "index.html").write_text(home, encoding="utf-8")
 index = home.split('<main class="wrap">')[0].replace('href="#', 'href="index.html#').replace("<title>宋文杰", "<title>完整论文列表 · 宋文杰")
 index += '<main class="wrap"><p><a href="index.html#papers">← 返回首页</a></p><small>PUBLICATIONS</small><h1>完整论文列表</h1>'
