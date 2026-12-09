@@ -18,3 +18,22 @@
     height: 48px;
   }
 }
+
+.bio p {
+  font-size: clamp(18px, 1.55vw, 22px);
+  font-weight: 700;
+  line-height: 1.65;
+}
+.bio h3 {
+  font-size: clamp(21px, 1.8vw, 26px);
+}
+#profile aside h2 {
+  font-size: clamp(25px, 2.2vw, 32px);
+  font-weight: 750;
+}
+#profile aside li {
+  font-size: clamp(18px, 1.5vw, 21px);
+  font-weight: 700;
+  line-height: 1.5;
+  padding-block: 7px;
+}
