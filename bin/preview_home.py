@@ -23,10 +23,9 @@ def asset(path):
     return path
 
 def render_card(e):
-    html = card.replace('{% if entry.preview contains ".gif" %}', "{% if entry.gif %}")
-    e = {**e, "gif": e.get("preview", "").endswith(".gif")}
+    html = card
     html = re.sub(r"{% if entry\.(\w+) %}(.*?){% endif %}", lambda m: m[2] if e.get(m[1]) else "", html)
-    if e["gif"]:
+    if e.get("preview"):
         img = asset("assets/img/publication_preview/" + e["preview"])
         html = re.sub(r"\{\{ entry.preview .*? \}\}", escape(img), html)
     html = html.replace("{{ entry.journal | default: entry.booktitle }}", escape(e.get("journal") or e["booktitle"]))

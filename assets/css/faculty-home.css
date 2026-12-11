@@ -54,3 +54,30 @@
   max-width: 100%;
   height: auto;
 }
+
+.feature + .feature {
+  margin-top: 24px;
+}
+.feature-photo {
+  align-self: center;
+}
+.feature figure img {
+  height: auto;
+}
+.feature figcaption {
+  padding: 6px 12px;
+  color: #526879;
+  font-size: 12px;
+  text-align: center;
+}
+.feature-detail {
+  margin-top: 16px;
+}
+.feature-medal {
+  max-width: 230px;
+}
+@media (max-width: 700px) {
+  .feature-medal {
+    max-width: 200px;
+  }
+}
